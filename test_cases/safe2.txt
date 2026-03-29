@@ -1,0 +1,14 @@
+// Test Case 4: SAFE - Parameterized query
+// Best practice: using parameterized queries
+
+#include <iostream>
+#include <string>
+
+void secure_search() {
+    std::string user_search;
+    std::cin >> user_search;
+    std::string sanitized = parameterize(user_search);
+    
+    std::string query = "SELECT * FROM items WHERE name = ?";
+    query(query, sanitized);
+}

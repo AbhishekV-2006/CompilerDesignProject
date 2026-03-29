@@ -1,0 +1,17 @@
+// Test Case 2: VULNERABLE - SQL Injection with multiple inputs
+// Shows taint propagation through multiple variables
+
+#include <iostream>
+#include <string>
+
+void search_products() {
+    std::string category;
+    std::string price;
+    std::cin >> category;
+    std::cin >> price;
+    
+    std::string sql = "SELECT * FROM products WHERE category = '" + category + "'";
+    sql = sql + " AND price < " + price;
+    
+    execute_sql(sql);
+}

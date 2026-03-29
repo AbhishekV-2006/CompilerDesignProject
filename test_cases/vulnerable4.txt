@@ -1,0 +1,21 @@
+// Test Case 7: VULNERABLE - Conditional SQL injection
+// Taint flows through conditional branches
+
+#include <iostream>
+#include <string>
+
+void conditional_search(int user_type) {
+    std::string query;
+    
+    if (user_type == 1) {
+        std::string admin_input;
+        std::cin >> admin_input;
+        query = "SELECT * FROM admin WHERE id = " + admin_input;
+    } else {
+        std::string user_input;
+        std::cin >> user_input;
+        query = "SELECT * FROM users WHERE id = " + user_input;
+    }
+    
+    execute_sql(query);
+}

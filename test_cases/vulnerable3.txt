@@ -1,0 +1,15 @@
+// Test Case 6: VULNERABLE - Complex data flow
+// Shows taint tracking through multiple assignments
+
+#include <iostream>
+#include <string>
+
+void complex_query() {
+    std::string input1;
+    std::cin >> input1;
+    std::string temp = input1;
+    std::string another = temp;
+    
+    std::string query = "DELETE FROM logs WHERE id = " + another;
+    execute_sql(query);
+}

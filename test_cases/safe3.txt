@@ -1,0 +1,10 @@
+// Test Case 5: SAFE - No tainted input
+// Using only hardcoded values (safe but not practical)
+
+#include <iostream>
+#include <string>
+
+void get_all_users() {
+    std::string query = "SELECT * FROM users WHERE active = 1";
+    execute_sql(query);
+}

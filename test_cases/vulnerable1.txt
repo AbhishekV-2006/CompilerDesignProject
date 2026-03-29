@@ -1,0 +1,12 @@
+// Test Case 1: VULNERABLE - Direct SQL Injection
+// Demonstrates classic SQL injection vulnerability
+
+#include <iostream>
+#include <string>
+
+void login(std::string username, std::string password) {
+    std::string user_input;
+    std::cin >> user_input;
+    std::string query = "SELECT * FROM users WHERE username = '" + user_input + "'";
+    execute_sql(query);
+}

@@ -1,0 +1,14 @@
+// Test Case 3: SAFE - Sanitized input
+// Demonstrates proper sanitization before SQL execution
+
+#include <iostream>
+#include <string>
+
+void safe_login() {
+    std::string user_input;
+    std::cin >> user_input;
+    std::string clean_input = sanitize(user_input);
+    
+    std::string query = "SELECT * FROM users WHERE username = '" + clean_input + "'";
+    execute_sql(query);
+}

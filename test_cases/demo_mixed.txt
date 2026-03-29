@@ -1,0 +1,19 @@
+// Demo: Mixed vulnerable and safe patterns
+
+#include <iostream>
+#include <string>
+
+void demo_sql_security() {
+    // VULNERABLE: Direct user input in SQL
+    std::string username;
+    std::cin >> username;
+    std::string bad_query = "SELECT * FROM users WHERE username = '" + username + "'";
+    execute_sql(bad_query);
+    
+    // SAFE: Sanitized input
+    std::string email;
+    std::cin >> email;
+    std::string safe_email = sanitize(email);
+    std::string safe_query = "SELECT * FROM users WHERE email = '" + safe_email + "'";
+    execute_sql(safe_query);
+}

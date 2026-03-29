@@ -1,0 +1,14 @@
+// Test Case 8: SAFE - Proper use of escape_sql
+// Alternative sanitization method
+
+#include <iostream>
+#include <string>
+
+void update_record() {
+    std::string user_value;
+    std::cin >> user_value;
+    std::string escaped_value = escape_sql(user_value);
+    
+    std::string update_query = "UPDATE records SET value = '" + escaped_value + "'";
+    query(update_query);
+}
