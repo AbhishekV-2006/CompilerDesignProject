@@ -3,8 +3,8 @@ from typing import Dict, Any
 
 class SQLInjectionSanitizer:
     """
-    Sanitizer module designed to detect, classify, and eventually sanitize 
-    common SQL injection payloads in raw strings.
+    Sanitizer module designed to detect, classify, and eventually sanitize
+    common SQL injection payloads and a small set of adjacent injection patterns in raw strings.
     """
     
     # Common SQL Injection attack patterns and signatures
@@ -14,9 +14,13 @@ class SQLInjectionSanitizer:
         'Comment Injection': r"(--)|(/\*.*?\*/)|(#\s)",
         'Boolean Inference / Blind': r"(?i)\bAND\b\s+.*?=\s*.*?",
         'Time Based / Heavy Queries': r"(?i)\b(?:SLEEP|WAITFOR\s+DELAY|BENCHMARK|PG_SLEEP)\b\s*\(",
+        'Stacked Queries / Statement Chaining': r"(?i);.*\b(?:DROP|TRUNCATE|DELETE|UPDATE|INSERT|ALTER|CREATE)\b",
         'System Commands / Execution': r"(?i)\b(?:xp_cmdshell|exec|execute|sp_executesql)\b",
         'Database Schema / Meta queries': r"(?i)\b(?:information_schema|sysobjects|syscolumns|pg_tables)\b",
-        'Destructive Statements': r"(?i)\b(?:DROP\s+TABLE|TRUNCATE\s+TABLE|DELETE\s+FROM|UPDATE\s+.*?SET)\b"
+        'Destructive Statements': r"(?i)\b(?:DROP\s+TABLE|TRUNCATE\s+TABLE|DELETE\s+FROM|UPDATE\s+.*?SET)\b",
+        'NoSQL Operator Injection': r"(?i)\$(?:ne|gt|gte|lt|lte|in|nin|or|and|where)\b",
+        'Shell Metacharacter Injection': r"(?i)(?:;|\|\||&&)\s*(?:cat|curl|wget|bash|sh|powershell|cmd|nc)\b",
+        'Path Traversal': r"(?:\.\./|\.\.\\)+"
     }
 
     def __init__(self):
@@ -75,7 +79,10 @@ if __name__ == "__main__":
         "admin' OR '1'='1",
         "john_doe",
         "1; DROP TABLE users--",
-        "SELECT * FROM products WHERE id = 1 UNION SELECT password FROM users"
+        "SELECT * FROM products WHERE id = 1 UNION SELECT password FROM users",
+        "'; EXEC xp_cmdshell('dir') --",
+        "../../../../etc/passwd",
+        '{"$ne": null}'
     ]
     
     print("SQL Injection Sanitizer Test Run\n" + "="*40)

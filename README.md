@@ -40,6 +40,12 @@ CLI (all test files):
 python main.py test_cases/
 ```
 
+Consolidated showcase:
+
+```bash
+python main.py test_cases/vulnerable_showcase.txt
+```
+
 ## Quick Check
 
 ```bash
@@ -48,6 +54,12 @@ python main.py test_cases/vulnerable1.txt
 ```
 
 Expected: safe sample reports SAFE, vulnerable sample reports VULNERABLE.
+
+For broader payload classification, run:
+
+```bash
+python sanitizer.py
+```
 
 ## File Overview
 
@@ -76,3 +88,4 @@ Expected: safe sample reports SAFE, vulnerable sample reports VULNERABLE.
 - `test_cases/vulnerable2.txt`: Additional vulnerable case with different taint path.
 - `test_cases/vulnerable3.txt`: Vulnerable sample for broader pattern coverage.
 - `test_cases/vulnerable4.txt`: Vulnerable sample for repeated regression validation.
+- `test_cases/vulnerable_showcase.txt`: Consolidated multi-case sample covering most vulnerable flows in one file.
